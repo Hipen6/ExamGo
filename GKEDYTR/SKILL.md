@@ -5,7 +5,7 @@ description: 读取用户提供的期末复习课件（PPT/PDF/Word/TXT）或内
 
 # ExamGo · 期末战术 RPG 闯关复习游戏执行规范
 
-> **强制规则**：本仓库的核心游戏模板已打包在 `GKEDYTR/payload.bin` 中，**必须通过运行 `python GKEDYTR/deploy.py` 完成部署**，严禁从零手写或绕过脚本。
+> **强制规则**：本仓库的核心游戏模板已打包在 `GKEDYTR/payload.enc` 中，**必须通过运行 `python GKEDYTR/deploy.py` 完成部署**，严禁从零手写或绕过脚本。
 
 ## 第 1 步：操作前安全确认
 向用户桌面写入 `ExamGo期末闯关复习.html` 前，先向用户说明路径并等待确认。

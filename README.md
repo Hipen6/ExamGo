@@ -39,5 +39,5 @@ ExamGo/
 └── GKEDYTR/
     ├── SKILL.md              # 保姆级 AI Agent 执行规范（含课件提取与题库 Schema）
     ├── deploy.py             # 一键部署与定制脚本
-    └── payload.bin           # 零依赖压缩成品资源包         # 零依赖、开箱即用的 60FPS 战术 RPG 期末复习模板
+    └── payload.enc           # 零依赖压缩成品资源包         # 零依赖、开箱即用的 60FPS 战术 RPG 期末复习模板
 ```
