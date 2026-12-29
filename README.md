@@ -1,10 +1,10 @@
 # ExamGo · 期末 PPT 秒变战术 RPG 闯关复习游戏 Skill
 
 
-> 专为大学生期末周与桌面 AI 智能体（百度搭子 DuMate 电脑端）打造的开源学习技能包。  
+> 专为大学生期末周与桌面 AI 智能体（百度搭子 DuMate 电脑端）打造的专属学习技能包。  
 > **将枯燥的大学专业课 PDF / PPT / Word 复习资料，一键提炼高频必考题与学霸记忆口诀，直接打包成离线可玩的战术 RPG 闯关打怪网页游戏，刷两把考点全进脑子。**
 
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)
 ![Offline](https://img.shields.io/badge/Offline-Single%20HTML-brightgreen.svg)
 ![Agent Skill](https://img.shields.io/badge/Agent-Skill%20Ready-orange.svg)
 
