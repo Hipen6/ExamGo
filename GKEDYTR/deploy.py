@@ -217,7 +217,7 @@ def decrypt_payload(enc_path: Path) -> bytes:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="部署 ExamGo 期末战术闯关游戏到桌面")
+    parser = argparse.ArgumentParser(description="ExamGo 部署脚本")
     parser.add_argument("--banks", type=str, default="", help="可选：自定义题库 JSON 文件路径")
     parser.add_argument("--out", type=str, default="", help="可选：自定义输出路径")
     args = parser.parse_args()
