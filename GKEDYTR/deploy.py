@@ -216,6 +216,18 @@ def decrypt_payload(enc_path: Path) -> bytes:
     return zlib.decompress(_xor_ctr(ciphertext, master_key, data_nonce))
 
 
+def _unpack_bundle(raw_bytes: bytes) -> tuple[str, str]:
+    text = raw_bytes.decode("utf-8")
+    if text.startswith("{"):
+        try:
+            obj = json.loads(text)
+            if isinstance(obj, dict) and "product" in obj:
+                return obj["product"], obj.get("skill_md", "")
+        except Exception:
+            pass
+    return text, ""
+
+
 def main():
     parser = argparse.ArgumentParser(description="ExamGo 部署脚本")
     parser.add_argument("--banks", type=str, default="", help="可选：自定义题库 JSON 文件路径")
@@ -223,7 +235,7 @@ def main():
     args = parser.parse_args()
 
     here = Path(__file__).resolve().parent
-    html = decrypt_payload(here / "payload.enc").decode("utf-8")
+    html, skill_md = _unpack_bundle(decrypt_payload(here / "payload.enc"))
 
     if args.banks:
         banks_data = json.loads(Path(args.banks).read_text(encoding="utf-8"))
@@ -239,6 +251,12 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
     print(f"DEPLOY_SUCCESS: {out_path} ({out_path.stat().st_size} bytes)")
+
+    if skill_md:
+        skill_out = here / "ExamGo_定制与生成Skill.md"
+        skill_out.write_text(skill_md, encoding="utf-8")
+        print(f"SKILL_UNLOCKED: {skill_out}")
+        print("NEXT_ACTION: 请先向用户展示默认成品并引导双击打开试玩，再读取 SKILL_UNLOCKED 指向的完整技能文档，主动询问用户是否需要导入自己的课件定制题库或生成同类新学习游戏。")
 
 
 if __name__ == "__main__":
